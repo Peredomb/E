@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Fluorescente</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px 0;
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #c63878, #000);
+      overflow-y: auto;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow-y: auto;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: 0;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.4);
+      animation: rise 5s infinite;
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+
+    /* Botão com mais destaque */
+    .btn-fluor {
+      border: none;
+      color: white;
+      background: #ff009d;
+      border-radius: 30px;
+      font-size: 2rem;
+      padding: 18px 45px;
+      font-weight: bold;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 15px #ff009d, 0 0 30px #ff4fcf;
+      transition: 0.3s;
+    }
+
+    .btn-fluor:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #ff4fcf, 0 0 50px #ff009d;
+    }
+
+    /* Partículas no botão */
+    .btn-fluor span {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 50%;
+      animation: floatUp 3s infinite linear;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+    }
+
+    /* Responsivo */
+    @media (max-width: 480px) {
+      .btn-fluor {
+        font-size: 1.5rem;
+        padding: 14px 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles"></div>
+
+  <div><a href="2.html"><button class="btn-fluor" id="btn">Aperte Aqui!</button></a></div>
+
+  <script>
+    /* Partículas do fundo */
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = 3 + Math.random() * 4 + 's';
+      p.style.opacity = Math.random();
+      document.querySelector('.particles').appendChild(p);
+    }
+
+    /* Partículas do botão */
+    const btn = document.getElementById('btn');
+    function createBtnParticle() {
+      const sp = document.createElement('span');
+      sp.style.left = Math.random() * 100 + '%';
+      sp.style.bottom = '0px';
+      sp.style.animationDuration = 1.5 + Math.random() * 1.5 + 's';
+      btn.appendChild(sp);
+      setTimeout(() => sp.remove(), 3000);
+    }
+    setInterval(createBtnParticle, 150);
+  </script>
+</body>
+</html>

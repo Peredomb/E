@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Fluorescente</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px 0;
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #ff4aea, #000);
+      overflow-y: auto;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      color: white;
+    }
+
+    /* Destaque extra para a cor rosa */
+    h1 {
+      font-size: 3.2em;
+      color: #ff3bf7;
+      text-shadow: 0 0 12px #ff74f9, 0 0 25px #ff00ea;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 30px;
+      color: #ffe6fb;
+      text-shadow: 0 0 8px #ff32d4;
+    }
+
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: 0;
+      width: 6px;
+      height: 6px;
+      background: rgba(255, 150, 250, 0.55);
+      animation: rise 5s infinite ease-out;
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+
+    /* Botão mais fluorescente */
+    button{
+      border: none;
+      margin: 0;
+      color: white;
+      background: #ff3bf7;
+      border-radius: 50px;
+      font-size: 2rem;
+      padding: 20px 45px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff7bf8, 0 0 35px #ff00ea;
+      transition: .3s;
+    }
+
+    button:hover{
+      transform: scale(1.08);
+      box-shadow: 0 0 25px #ff9bf9, 0 0 55px #ff00ea;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+    }
+
+    main{
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 0, 200, 0.25);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255, 0, 234, 0.6);
+    }
+
+    main img{
+      width: 90vw;
+      max-width: 500px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px #ff74f9;
+    }
+
+    main p{
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="particles"></div>
+
+  <main>
+    <img src="https://via.placeholder.com/250" alt="Imagem destaque">
+    <p>Sempre que eu olhava pra você lá de cima e notava seu olhar maravilhoso, sempre fiquei encantado.
+Sua beleza sempre me impressiona, estando com maquiagem ou sem, seu jeitinho carinhoso de me tratar então nem se fala, você jurando de mindinho acaba comigo.
+ Saiba que quero aqui para o que você precisar, independente das diferenças e desafios que tenhamos mais pra frente. <br>
+Ti amuu minha zóiuda ❤
+    </p>
+   
+  </main>
+
+  <script>
+    for (let i = 0; i < 60; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = 3 + Math.random() * 4 + 's';
+      p.style.opacity = Math.random();
+      document.querySelector('.particles').appendChild(p);
+    }
+
+    const imagens = ["img1.jpg", "img2.jpg"]; 
+    let index = 0;
+    const imgElement = document.querySelector('main img');
+
+    setInterval(() => {
+      index = (index + 1) % imagens.length;
+      imgElement.src = imagens[index];
+    }, 3000);
+  </script>
+</body>
+</html>
